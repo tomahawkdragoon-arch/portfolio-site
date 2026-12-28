@@ -142,6 +142,8 @@ footer p{max-width:72ch; margin:0; color:var(--faint)}
 }
 
 /* report additions */
+.peer-tbl th{white-space:normal; vertical-align:bottom}
+@media (max-width:600px){.peer-tbl th,.peer-tbl td{padding:10px 9px} .peer-tbl th{letter-spacing:.06em}}
 :root{--seg-q:#4f5144}
 .sec-n{font-family:var(--f-mono); font-size:.8rem; color:var(--olive); margin-right:12px; vertical-align:middle; letter-spacing:.06em}
 .thesis-list{padding-left:22px}
@@ -272,8 +274,9 @@ footer p{max-width:72ch; margin:0; color:var(--faint)}
       <section id="experience">
         <h2><span class="sec-n">01</span>The experience is the moat</h2>
         <p class="lead">I've shopped at Lululemon, Alo and the workwear brands Aritzia competes with. The clothes are comparable in quality and price. The experience is not.</p>
+        <p>I know these stores first-hand. I&rsquo;ve shopped at Aritzia with my mom and sister, and a week before writing this I went back to the mall with no plan to buy anything, just to visit competitors like Lululemon and Alo. The only goal was to do research and watch how the stores run up close.</p>
         <p>At Aritzia, the boutique is the product as much as the clothes. The stores have marble tables and staircases, oversized fitting rooms, and lounge seating where whoever you came with can wait. Staff check in on you, bring you ice cream, and help you put outfits together. In the larger stores there's the A-OK Café, and when I spent above a set amount I was given a coin for a free drink.</p>
-        <p>That drink costs Aritzia a few dollars at most, but it turns buying clothes into an outing. You walk into a room that feels expensive, then find the pieces are about C$70–80. That gap between how the store feels and what you pay is what keeps people coming back.</p>
+        <p>That drink costs Aritzia a few dollars at most, but it turns buying clothes into an outing. You walk into a room that feels expensive and get the customer service of a designer store, then find the pieces are about C$70–80. That gap between how the store feels and what you pay is what keeps people coming back.</p>
 
         <figure class="photo">
           <img src="img/aritzia-store.webp" alt="Inside an Aritzia boutique: a green marble cash desk, warm wood cabinetry and a backlit Aritzia sign" width="1000" height="525" loading="lazy" decoding="async">
@@ -334,17 +337,21 @@ footer p{max-width:72ch; margin:0; color:var(--faint)}
         <p><strong>The cushion:</strong> at my cost I paid about 23x this year&rsquo;s expected earnings (~C$5.34, up from C$3.25). This year&rsquo;s 64% jump in earnings was boosted by margins recovering, so I don&rsquo;t assume earnings keep growing that fast. The five-year plan targets 15&ndash;17% revenue growth a year, and with buybacks and steady margins, earnings should grow somewhat faster. A company growing around 20% a year is usually valued at 20&ndash;25x, so even at that slower pace I wasn&rsquo;t overpaying, and anything faster is upside.</p>
 
         <h3>Against peers</h3>
-        <div class="tbl"><table>
-          <thead><tr><th>Company</th><th class="r">Forward P/E</th><th>Growth</th></tr></thead>
+        <div class="tbl"><table class="peer-tbl">
+          <thead><tr><th>Company</th><th class="r">Forward P/E</th><th class="r">EPS growth, next yr</th><th class="r">PEG</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://ca.marketscreener.com/quote/stock/ARITZIA-INC-31497418/" target="_blank" rel="noopener">Aritzia</a></td><td class="r num">28.4x</td><td>US revenue +60%</td></tr>
-            <tr><td><a href="https://valueinvesting.io/RL/valuation/fair-value" target="_blank" rel="noopener">Ralph Lauren</a></td><td class="r num">20.5x</td><td>Steady, mature</td></tr>
-            <tr><td><a href="https://www.marketscreener.com/quote/stock/ABERCROMBIE-FITCH-CO-11649/" target="_blank" rel="noopener">Abercrombie &amp; Fitch</a></td><td class="r num">~11x</td><td>Mature</td></tr>
-            <tr><td><a href="https://valueinvesting.io/LULU/metric/forward-pe" target="_blank" rel="noopener">Lululemon</a></td><td class="r num">7.7x</td><td>Americas revenue −8%</td></tr>
+            <tr class="me"><td><a href="https://ca.marketscreener.com/quote/stock/ARITZIA-INC-31497418/" target="_blank" rel="noopener">Aritzia</a></td><td class="r num">28.4x</td><td class="r num up">+22%</td><td class="r num"><strong>1.3</strong></td></tr>
+            <tr><td><a href="https://ph.investing.com/news/stock-market-news/nike-turnaround-outlook-cheap-valuation-but-estimates-keep-falling-93CH-2767621" target="_blank" rel="noopener">Nike</a></td><td class="r num">26.0x</td><td class="r num down">&minus;2%</td><td class="r num">n/a</td></tr>
+            <tr><td><a href="https://valueinvesting.io/RL/valuation/fair-value" target="_blank" rel="noopener">Ralph Lauren</a></td><td class="r num">20.5x</td><td class="r num up">+10.5%</td><td class="r num">2.0</td></tr>
+            <tr><td><a href="https://www.marketscreener.com/quote/stock/ABERCROMBIE-FITCH-CO-11649/" target="_blank" rel="noopener">Abercrombie &amp; Fitch</a></td><td class="r num">~11x</td><td class="r num down">&minus;3%</td><td class="r num">n/a</td></tr>
+            <tr><td><a href="https://valueinvesting.io/LULU/metric/forward-pe" target="_blank" rel="noopener">Lululemon</a></td><td class="r num">7.7x</td><td class="r num down">&minus;21%</td><td class="r num">n/a</td></tr>
           </tbody>
         </table></div>
-        <p class="src">Forward P/E uses each company&rsquo;s expected earnings for its current fiscal year. On next year&rsquo;s estimate Aritzia is 24.6x. Abercrombie&rsquo;s figure is from August.</p>
-        <p>Aritzia trades at a premium to every peer, but it&rsquo;s the only one growing fast. Ralph Lauren gets 20.5x for steady, mature growth; Aritzia gets 28.4x for growth above 30%. Adjusted for growth, it&rsquo;s the cheapest company here. Lululemon&rsquo;s low P/E reflects shrinking sales, not a bargain. The risk: if Aritzia slowed to a mature pace, Ralph Lauren&rsquo;s 20.5x would put the stock about 28% lower.</p>
+        <p class="src">Forward P/E uses each company&rsquo;s expected earnings for its current fiscal year. P/Es are from October, except Abercrombie&rsquo;s (August) and Nike&rsquo;s (December). PEG is my calculation: forward P/E divided by next fiscal year&rsquo;s expected EPS growth. It doesn&rsquo;t work when earnings are expected to fall. Growth estimates as of Dec 27, 2026: <a href="https://www.stockopedia.com/share-prices/aritzia-TSE:ATZ/" target="_blank" rel="noopener">Stockopedia</a>, <a href="https://www.zacks.com/stock/news/2943969/will-ralph-lauren-s-next-great-chapter-plan-digital-push-aid" target="_blank" rel="noopener">Zacks</a>, <a href="https://finance.yahoo.com/quote/ANF/analysis/" target="_blank" rel="noopener">Yahoo Finance</a>, <a href="https://www.tradingview.com/news/marketbeat:329ccf86e094b:0-lululemon-stock-is-near-a-52-week-low-heading-into-a-pivotal-reset-year/" target="_blank" rel="noopener">MarketBeat</a>, <a href="https://ph.investing.com/news/stock-market-news/nike-turnaround-outlook-cheap-valuation-but-estimates-keep-falling-93CH-2767621" target="_blank" rel="noopener">Investing.com</a>. Company size is market value in US dollars, December 2026: Nike about $47.8B (<a href="https://in.investing.com/news/stock-market-news/nike-earnings-analysis-questions-answered-and-next-catalysts-93CH-5765630" target="_blank" rel="noopener">Investing.com</a>), Aritzia about $12.3B (my calculation, using all share classes from <a href="https://stockanalysis.com/quote/tsx/ATZ/statistics/" target="_blank" rel="noopener">StockAnalysis</a>).</p>
+        <p>Aritzia has the highest P/E here, but it&rsquo;s also growing the fastest. Dividing P/E by next year&rsquo;s expected earnings growth (the PEG ratio) puts them on equal footing, and it comes out to about <strong>1.3 for Aritzia</strong> and <strong>2.0 for Ralph Lauren</strong>.</p>
+        <div class="callout"><p><strong>What this means:</strong> Aritzia&rsquo;s P/E is higher, but relative to how fast it&rsquo;s growing, it&rsquo;s priced significantly lower than comparable companies that are already mature, like Ralph Lauren. That makes Aritzia&rsquo;s growth a much better deal.</p></div>
+        <p>Nike is a mature giant worth nearly four times as much as Aritzia, yet it trades at almost the same P/E. Its earnings are expected to shrink next year, while Aritzia&rsquo;s are expected to grow about 22%. Lululemon and Abercrombie look cheaper, but their earnings are expected to fall too.</p>
+        <p><strong>The risk:</strong> if Aritzia&rsquo;s growth slows down, investors may not pay as much for it. At Ralph Lauren&rsquo;s 20.5x, the stock would be about 28% lower.</p>
 
       </section>
 
@@ -489,6 +496,11 @@ footer p{max-width:72ch; margin:0; color:var(--faint)}
           <li><a href="https://www.marketscreener.com/quote/stock/ABERCROMBIE-FITCH-CO-11649/" target="_blank" rel="noopener">MarketScreener: Abercrombie &amp; Fitch</a></li>
           <li><a href="https://valueinvesting.io/LULU/metric/forward-pe" target="_blank" rel="noopener">ValueInvesting.io: Lululemon forward P/E</a></li>
           <li><a href="https://valueinvesting.io/RL/valuation/fair-value" target="_blank" rel="noopener">ValueInvesting.io: Ralph Lauren forward P/E</a></li>
+          <li><a href="https://www.stockopedia.com/share-prices/aritzia-TSE:ATZ/" target="_blank" rel="noopener">Stockopedia: Aritzia EPS growth estimates</a></li>
+          <li><a href="https://www.zacks.com/stock/news/2943969/will-ralph-lauren-s-next-great-chapter-plan-digital-push-aid" target="_blank" rel="noopener">Zacks: Ralph Lauren EPS growth estimates</a></li>
+          <li><a href="https://finance.yahoo.com/quote/ANF/analysis/" target="_blank" rel="noopener">Yahoo Finance: Abercrombie &amp; Fitch EPS estimates</a></li>
+          <li><a href="https://www.tradingview.com/news/marketbeat:329ccf86e094b:0-lululemon-stock-is-near-a-52-week-low-heading-into-a-pivotal-reset-year/" target="_blank" rel="noopener">MarketBeat: Lululemon EPS estimates</a></li>
+          <li><a href="https://ph.investing.com/news/stock-market-news/nike-turnaround-outlook-cheap-valuation-but-estimates-keep-falling-93CH-2767621" target="_blank" rel="noopener">Investing.com: Nike forward P/E and EPS estimates</a></li>
         </ul>
       </section>
     </article>
