@@ -120,6 +120,8 @@ h1 em{color:var(--accent)}
 @keyframes nudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)}}
 @keyframes sheen{0%{transform:translateX(-100%)} 55%,100%{transform:translateX(100%)}}
 
+@media (pointer:coarse){.tip-foot.go{min-height:46px} .row .btn{min-height:44px}}
+
 /* sections */
 section{padding-block:44px}
 .sec-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:16px}
@@ -631,8 +633,9 @@ HOLDINGS.forEach((h, i) => {
   segsG.appendChild(wrap);
   segEls[h.id] = link;
 
-  link.addEventListener("pointerenter", () => { clearTimeout(leaveTimer); if (active !== h.id) activate(h.id); });
+  link.addEventListener("pointerenter", e => { if (e.pointerType === "touch") return; clearTimeout(leaveTimer); if (active !== h.id) activate(h.id); });
   link.addEventListener("pointerdown", () => {
+    openOnTap = active === h.id;
     if (!h.report || (lastPointer === "touch" && active !== h.id)) return;
     link.classList.add("pressing"); tip.classList.add("pressing");
     const lbl = tip.querySelector(".go-label"); if (lbl) lbl.textContent = "Opening…";
@@ -640,19 +643,21 @@ HOLDINGS.forEach((h, i) => {
   });
   link.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") leaveSoon(); });
   link.addEventListener("focus", () => activate(h.id));
-  link.addEventListener("blur", deactivate);
+  link.addEventListener("blur", e => { if (lastPointer !== "touch" && !tip.contains(e.relatedTarget)) deactivate(); });
   link.addEventListener("click", e => {
     // On touch, the first tap shows the details; a second tap opens the report.
-    if (lastPointer === "touch" && active !== h.id){ e.preventDefault(); activate(h.id); }
+    if (lastPointer === "touch" && !openOnTap){ e.preventDefault(); activate(h.id); }
     else if (lastPointer === "touch" && !h.report){ e.preventDefault(); }
   });
 });
 
-let lastPointer = "mouse", leaveTimer = null;
+let lastPointer = "mouse", leaveTimer = null, openOnTap = false, downX = 0, downY = 0;
 function leaveSoon(){ clearTimeout(leaveTimer); leaveTimer = setTimeout(deactivate, 220); }
-document.addEventListener("pointerdown", e => { lastPointer = e.pointerType; }, true);
-document.addEventListener("pointerdown", e => {
-  if (e.pointerType === "touch" && !e.target.closest(".seg")) deactivate();
+document.addEventListener("pointerdown", e => { lastPointer = e.pointerType; downX = e.clientX; downY = e.clientY; }, true);
+document.addEventListener("keydown", () => { lastPointer = "mouse"; }, true);
+// On touch, a tap away from the ring and its card closes the card. Scrolling doesn't.
+document.addEventListener("pointerup", e => {
+  if (e.pointerType === "touch" && active && Math.hypot(e.clientX - downX, e.clientY - downY) < 10 && !e.target.closest(".seg, .tip, .row")) deactivate();
 });
 
 /* ledger + shelf */
@@ -733,7 +738,10 @@ let active = null;
 tip.addEventListener("pointerenter", () => clearTimeout(leaveTimer));
 tip.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") leaveSoon(); });
 tip.addEventListener("click", e => {
-  const go = e.target.closest(".tip-foot.go"); if (!go) return;
+  let go = e.target.closest(".tip-foot.go");
+  // On touch, a tap anywhere on the card opens the report, not just the button.
+  if (!go && lastPointer === "touch"){ go = tip.querySelector(".tip-foot.go"); if (go) go.click(); return; }
+  if (!go) return;
   tip.classList.add("pressing"); const lbl = go.querySelector(".go-label"); if (lbl) lbl.textContent = "Opening…";
   setTimeout(() => { tip.classList.remove("pressing"); if (lbl) lbl.textContent = lbl.dataset.label; }, 900);
 });
