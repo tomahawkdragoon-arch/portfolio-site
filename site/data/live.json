@@ -1,29 +1,29 @@
 {
-  "asOf": "2026-12-29",
-  "updated": "2026-12-30T01:59:49+00:00",
+  "asOf": "2026-12-30",
+  "updated": "2026-12-31T01:47:57+00:00",
   "fx": {
-    "USDCAD": 1.4413
+    "USDCAD": 1.4422
   },
   "holdings": {
     "atz": {
-      "price": 155.57,
+      "price": 156.87,
       "currency": "CAD",
-      "weight": 12.6
+      "weight": 12.7
     },
     "voo": {
-      "price": 679.22,
+      "price": 676.87,
       "currency": "USD",
       "weight": 31.7
     },
     "qqq": {
-      "price": 678.67,
+      "price": 674.72,
       "currency": "USD",
-      "weight": 31.7
+      "weight": 31.6
     },
     "nvda": {
-      "price": 141.85,
+      "price": 140.11,
       "currency": "USD",
-      "weight": 8.3
+      "weight": 8.2
     },
     "cash": {
       "weight": 15.8
